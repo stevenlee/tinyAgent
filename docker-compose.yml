@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  tiny-agent:
+    build: .
+    container_name: tiny-agent
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      # 將 src 掛載出來方便開發時修改程式碼，不需要一直重建 Image
+      - ./src:/app/src
+    # 如果是在同一台主機上，可以使用 host 網路直接連線本機服務，或者靠 IP 連線
+    # network_mode: "host" 
